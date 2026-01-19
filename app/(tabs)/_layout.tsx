@@ -1,35 +1,55 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react'
+import { Modal, View } from 'react-native'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { Provider } from 'react-redux'
+import FloatingActionButton from '../components/FloatingActionButton'
+import FormAdd from '../components/FormAdd'
+import Header from '../components/Header'
+import List from '../components/List'
+import { store } from '../store/store'
+import { styles } from './styles'
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const index = () => {
+  const [showAddModal, setShowAddModal] = useState(false)
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const handleFabPress = () => {
+    setShowAddModal(true)
+  }
+
+  const handleCloseModal = () => {
+    setShowAddModal(false)
+  }
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+    <GestureHandlerRootView>
+      <Provider store={store}>
+        <View style={styles.container}>
+
+          {/* <ExempleSwipe /> */}
+         <Header />
+          <FormAdd />
+          <List /> 
+
+          {/* Bouton flottant */}
+          <FloatingActionButton onPress={handleFabPress} />
+
+          {/* Modal pour ajouter une tâche */}
+          <Modal
+            visible={showAddModal}
+            transparent={true}
+            animationType="slide"
+            onRequestClose={handleCloseModal}
+          >
+            <View style={styles.modalContainer}>
+              <View style={styles.modalContent}>
+                <FormAdd onAddSuccess={handleCloseModal} />
+              </View>
+            </View>
+          </Modal>
+        </View>
+      </Provider>
+    </GestureHandlerRootView>
+  )
 }
+
+export default index
