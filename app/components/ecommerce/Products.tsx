@@ -23,8 +23,10 @@ const Products = () => {
         setDataProducts(query.data) ;
 
         // fin de chargement
-
+      setTimeout(()=>{
         setLoading(false)
+      },1500)
+       
          
      }
 
